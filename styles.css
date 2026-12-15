@@ -809,6 +809,16 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
     margin: 0 auto var(--space-2xl);
 }
 
+.section-eyebrow {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent-primary);
+    margin-bottom: var(--space-sm);
+}
+
 .section-title {
     margin-bottom: var(--space-md);
 }
