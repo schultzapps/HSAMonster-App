@@ -83,9 +83,8 @@
     font-weight: 600;
 }
 
-/* Line under the lead: when the page was last checked, and
-   the source it was checked against. Mirrored in the page's JSON-LD
-   (dateModified). */
+/* Line under the lead: when the page was last updated. Mirrored in the
+   page's JSON-LD (dateModified). */
 .page-meta {
     display: flex;
     flex-wrap: wrap;
