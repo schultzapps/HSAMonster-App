@@ -21,6 +21,8 @@ An account's balance is built from its transactions:
 
 Log each paycheck deposit, or one total per month or year. Contributions add up in **YTD Contributions** on Summary.
 
+To check how much room you have left this year, the free [HSA contribution limits calculator](/hsa-contribution-limits.html) shows the IRS limit for your coverage and what to put in per paycheck. The [HSA growth calculator](/hsa-growth-calculator.html) shows what those contributions could grow to.
+
 :::tip
 If the same amount comes out of every paycheck, set **Repeat** to match your pay schedule, like **Every other week**, and it's added for you. See [Recurring & future transactions](/help/expenses/recurring-transactions/).
 :::

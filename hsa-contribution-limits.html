@@ -73,6 +73,39 @@
     }
     </script>
 
+    <!-- Structured Data: the page — dates mirror the "Updated" line under
+         the H1. Update dateModified there and here together. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": "https://hsamonster.com/hsa-contribution-limits.html#webpage",
+      "url": "https://hsamonster.com/hsa-contribution-limits.html",
+      "name": "2027 HSA Contribution Limits",
+      "headline": "2027 HSA Contribution Limits: $4,500 Self-Only and $9,000 Family",
+      "description": "The 2027 HSA contribution limits, the $1,000 catch-up at 55, what counts toward the limit, how to fix an excess contribution, and the limits for 2025 through 2027.",
+      "inLanguage": "en-US",
+      "datePublished": "2026-08-11",
+      "dateModified": "2026-12-15",
+      "author": {
+        "@type": "Organization",
+        "name": "HSA Monster",
+        "url": "https://hsamonster.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "HSA Monster",
+        "url": "https://hsamonster.com/",
+        "logo": { "@type": "ImageObject", "url": "https://hsamonster.com/images/appicon.png" }
+      },
+      "citation": [
+        "https://www.irs.gov/pub/irs-drop/rp-26-24.pdf",
+        "https://www.irs.gov/pub/irs-drop/rp-25-19.pdf",
+        "https://www.irs.gov/publications/p969"
+      ]
+    }
+    </script>
+
     <!-- Structured Data: FAQ (mirrors the visible FAQ below) -->
     <script type="application/ld+json">
     {
@@ -225,17 +258,27 @@
             <!-- Hero -->
             <header class="tool-hero">
                 <h1><span data-config="year">2027</span> HSA Contribution Limits</h1>
+                <!-- Direct answer first: the sentence a search result or an AI
+                     assistant would quote. -->
                 <p class="lead">
-                    For <span data-config="year">2027</span> the IRS caps HSA contributions at
+                    The <span data-config="year">2027</span> HSA contribution limit is
                     <strong><span data-config="individualLimit">$4,500</span> for self-only coverage and
-                    <span data-config="familyLimit">$9,000</span> for a family</strong>, plus a
-                    <span data-config="catchUpAmount">$1,000</span> catch-up once you turn
-                    <span data-config="catchUpAge">55</span>. Set your coverage below to calculate your HSA limit, and how much you can contribute per paycheck.
+                    <span data-config="familyLimit">$9,000</span> for family coverage</strong>.
+                    If you're <span data-config="catchUpAge">55</span> or older, you can add a
+                    <span data-config="catchUpAmount">$1,000</span> catch-up, for
+                    <span data-config="individualCatchUp">$5,500</span> or
+                    <span data-config="familyCatchUp">$10,000</span>. The limit covers every dollar
+                    deposited, so your employer's contributions count toward it. Set your coverage
+                    below to see how much you can contribute per paycheck.
+                </p>
+                <p class="page-meta">
+                    <span>Updated <time datetime="2026-12-15">December 2026</time></span>
+                    <span>Checked against <a href="https://www.irs.gov/pub/irs-drop/rp-26-24.pdf" rel="nofollow noopener" target="_blank">IRS Rev. Proc. 2026-24</a></span>
                 </p>
             </header>
 
             <!-- Calculator -->
-            <section class="calc calc--inputs-first" data-limits-calculator aria-label="HSA contribution limit calculator">
+            <section class="calc calc--inputs-first" id="calculator" data-limits-calculator aria-label="HSA contribution limit calculator">
 
                 <!-- Results -->
                 <div class="calc-results">
@@ -364,21 +407,10 @@
                 </div>
             </section>
 
-            <!-- Inline CTA -->
-            <div class="inline-cta">
-                <p>
-                    <strong>Maxing out is only half of it.</strong>
-                    The money is tax-free coming out only if you can prove what it paid for.
-                    HSA Monster scans and files every receipt on device, so the balance you build
-                    this year is one you can actually claim decades from now.
-                </p>
-                <a href="https://apps.apple.com/app/id6757624949?pt=127982700&amp;ct=tools_limits_inline&amp;mt=8" class="btn btn-primary" data-download-location="tools_limits_inline">Get the free app</a>
-            </div>
-
-            <!-- Limits tables — one per tax year, rendered from the limits table
-                 in contribution-limits.js so adding a year adds a section here. -->
-            <section class="tool-section" id="limits-tables">
-                <h2>2027 HSA limits compared with 2026 and 2025</h2>
+            <!-- Limits by year — one table, rendered from hsa-limits.js
+                 so adding a year adds a row here. -->
+            <section class="tool-section" id="limits-by-year">
+                <h2>HSA contribution limits by year (<span id="limits-range">2025–2027</span>)</h2>
                 <p>
                     These are combined limits covering every dollar deposited in the year, from you
                     and your employer together. To contribute at all you need to be covered by a
@@ -387,55 +419,138 @@
                 </p>
                 <!-- Populated on load; the static markup below is the no-JS fallback. -->
                 <div id="limits-tables-body">
-                    <h3>2027 HSA contribution limits</h3>
                     <div class="table-scroll">
-                        <table class="tool-table">
+                        <table class="tool-table tool-table--fit">
+                            <caption>Combined limit for you and your employer. The 55+ columns add the catch-up contribution.</caption>
                             <thead>
                                 <tr>
-                                    <th scope="col">Coverage</th>
-                                    <th scope="col">Under 55</th>
-                                    <th scope="col">55 and older</th>
+                                    <th scope="col">Tax year</th>
+                                    <th scope="col">Self-only</th>
+                                    <th scope="col">Family</th>
+                                    <th scope="col">Self-only, 55+</th>
+                                    <th scope="col">Family, 55+</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr><th scope="row">Self-only</th><td>$4,500</td><td>$5,500</td></tr>
-                                <tr><th scope="row">Family</th><td>$9,000</td><td>$10,000</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <h3>2026 HSA contribution limits</h3>
-                    <div class="table-scroll">
-                        <table class="tool-table">
-                            <thead>
-                                <tr>
-                                    <th scope="col">Coverage</th>
-                                    <th scope="col">Under 55</th>
-                                    <th scope="col">55 and older</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr><th scope="row">Self-only</th><td>$4,400</td><td>$5,400</td></tr>
-                                <tr><th scope="row">Family</th><td>$8,750</td><td>$9,750</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <h3>2025 HSA contribution limits</h3>
-                    <div class="table-scroll">
-                        <table class="tool-table">
-                            <thead>
-                                <tr>
-                                    <th scope="col">Coverage</th>
-                                    <th scope="col">Under 55</th>
-                                    <th scope="col">55 and older</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr><th scope="row">Self-only</th><td>$4,300</td><td>$5,300</td></tr>
-                                <tr><th scope="row">Family</th><td>$8,550</td><td>$9,550</td></tr>
+                                <tr><th scope="row">2027</th><td>$4,500</td><td>$9,000</td><td>$5,500</td><td>$10,000</td></tr>
+                                <tr><th scope="row">2026</th><td>$4,400</td><td>$8,750</td><td>$5,400</td><td>$9,750</td></tr>
+                                <tr><th scope="row">2025</th><td>$4,300</td><td>$8,550</td><td>$5,300</td><td>$9,550</td></tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
+
+                <!-- App callout, right where someone has just looked up their number -->
+                <div class="app-callout">
+                    <img src="images/screenshot-hsa-balance.webp" width="828" height="1800" loading="lazy" decoding="async" alt="HSA Monster Summary screen showing the HSA balance, YTD contributions, and YTD withdrawals">
+                    <div>
+                        <h3>Keep a running total of your contributions</h3>
+                        <p>
+                            Set your paycheck deposit to repeat and HSA Monster keeps your YTD
+                            Contributions current. It also files every medical receipt, so you can
+                            reimburse yourself tax-free years from now. The
+                            <a href="hsa-reimbursement-calculator.html">Reimburse Later calculator</a>
+                            shows what that's worth.
+                        </p>
+                        <a href="https://apps.apple.com/app/id6757624949?pt=127982700&amp;ct=tools_limits_table&amp;mt=8" class="btn btn-primary" data-download-location="tools_limits_table">Download</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Catch-up -->
+            <section class="tool-section" id="catch-up">
+                <h2>HSA catch-up contribution</h2>
+                <p>
+                    If you're <span data-config="catchUpAge">55</span> or older by December 31, you can
+                    put in an extra <span data-config="catchUpAmount">$1,000</span> on top of the
+                    regular limit. The amount is written into the tax code rather than adjusted for
+                    inflation each year, so it has been $1,000 since 2009.
+                </p>
+                <ul class="tool-list">
+                    <li><strong>It belongs to you, not your plan.</strong> The catch-up has to go into an HSA in your own name. A spouse can't put yours into their account.</li>
+                    <li><strong>Couples can both claim it.</strong> If both spouses are 55 or older, each can add $1,000 to their own HSA. On <span data-config="year">2027</span> family coverage that's up to <span data-config="familyBothCatchUp">$11,000</span> between you: the <span data-config="familyLimit">$9,000</span> family limit, split however you like, plus $1,000 in each spouse's account.</li>
+                    <li><strong>It's prorated like the main limit.</strong> If you're HSA-eligible for only part of the year, the catch-up is reduced by the same share of months.</li>
+                    <li><strong>It stops when Medicare starts.</strong> Once you're enrolled in Medicare you can't contribute to an HSA at all. If you sign up after 65, Part A can be backdated up to six months, so stop contributions six months before you apply.</li>
+                </ul>
+            </section>
+
+            <!-- What counts -->
+            <section class="tool-section" id="what-counts">
+                <h2>What counts toward the limit (employer contributions)</h2>
+                <p>
+                    The limit applies to everything deposited into your HSAs for the tax year, from
+                    every source. If your employer seeds your account with $1,000, that's $1,000 less
+                    you can put in yourself.
+                </p>
+                <h3>Counts toward the limit</h3>
+                <ul class="tool-list">
+                    <li><strong>Your payroll deductions</strong>, taken pre-tax through your employer's cafeteria plan.</li>
+                    <li><strong>Employer money</strong>: seed deposits, matches, and wellness rewards paid into the HSA.</li>
+                    <li><strong>Direct contributions</strong> you make to your HSA provider, or that anyone else makes for you.</li>
+                    <li><strong>A one-time IRA-to-HSA transfer</strong> (a qualified HSA funding distribution).</li>
+                </ul>
+                <h3>Doesn't count</h3>
+                <ul class="tool-list">
+                    <li><strong>Rollovers and transfers</strong> from another HSA or an Archer MSA.</li>
+                    <li><strong>Investment growth</strong>: gains, dividends, and interest earned inside the account.</li>
+                </ul>
+                <p>
+                    Your W-2 shows your payroll deductions and your employer's contributions combined,
+                    in box 12 with code W. Direct contributions aren't on it, so add those yourself when
+                    you check your total on Form 8889. Changing jobs mid-year is the easiest way to go
+                    over: your new employer's payroll doesn't know what the old one already put in.
+                </p>
+                <p>
+                    Every dollar of room you use can be invested. The
+                    <a href="hsa-growth-calculator.html">HSA growth calculator</a> shows what maxing out
+                    each year could grow to, and how much income tax it saves along the way.
+                </p>
+            </section>
+
+            <!-- Excess contributions -->
+            <section class="tool-section" id="excess-contributions">
+                <h2>Excess contributions and how to fix them</h2>
+                <p>
+                    Anything above your limit is an excess contribution. The IRS charges a 6% excise
+                    tax on it for every year it stays in the account, reported on Form 5329. You can
+                    avoid that tax if you catch it in time:
+                </p>
+                <div class="step-list">
+                    <div class="step-item">
+                        <span class="num" aria-hidden="true"></span>
+                        <div>
+                            <h3>Work out the excess</h3>
+                            <p>Add up everything deposited for the year (box 12 code W on your W-2, plus any direct contributions) and compare it with your limit, prorated if you weren't eligible all year. Form 8889 walks through the math.</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <span class="num" aria-hidden="true"></span>
+                        <div>
+                            <h3>Ask your HSA provider for a removal of excess contribution</h3>
+                            <p>Most providers have a form for it. They return the excess along with whatever it earned while it was in the account.</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <span class="num" aria-hidden="true"></span>
+                        <div>
+                            <h3>Do it before your tax filing deadline</h3>
+                            <p>Removed by the deadline, including extensions, the excess isn't hit with the 6% tax. The earnings it returns are taxable income for the year you take them out, and an excess that went in pre-tax through payroll is added back to your taxable wages.</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <span class="num" aria-hidden="true"></span>
+                        <div>
+                            <h3>Or carry it into next year</h3>
+                            <p>You can leave the excess in and count it toward next year's limit by contributing that much less. You'll owe the 6% once, for the year it was over, but not again.</p>
+                        </div>
+                    </div>
+                </div>
+                <p>
+                    The usual causes are an employer contribution nobody subtracted, switching from
+                    family to self-only coverage partway through the year, starting Medicare, or
+                    changing jobs. The <a href="#calculator">calculator above</a> takes your
+                    employer's contribution out of the limit for you.
+                </p>
             </section>
 
 
@@ -697,7 +812,7 @@
                     <ul>
                         <li><a href="https://hsamonster.userjot.com/">Suggest Feature</a></li>
                         <li><a href="help/">Help Center</a></li>
-                        <li><a href="#" id="contact-link">Contact Us</a></li>
+                        <li><a href="help/#contact" id="contact-link">Contact Us</a></li>
                         <li><a href="press-kit.html">Press Kit</a></li>
                     </ul>
                 </div>

@@ -1,0 +1,27 @@
+# HSA Monster
+
+> HSA Monster is an HSA expense, receipt, and reimbursement tracker for iPhone, iPad, and Mac. It scans receipts on the device, keeps a running total of out-of-pocket medical expenses you can reimburse yourself for tax-free (now or years later, since there is no deadline), tracks HSA contributions and balances, and lets a household share its records through iCloud. Data stays on the user's devices and in their own iCloud account: there's no sign-up and no company server. It's free to download with a free trial, then a monthly or annual subscription; one annual plan covers an Apple Family Sharing group. Made by an independent developer in Atlanta, GA, for US HSA holders.
+
+## Free HSA tools
+
+- [2027 HSA Contribution Limits](https://hsamonster.com/hsa-contribution-limits.html): IRS limits for 2025 through 2027 ($4,500 self-only and $9,000 family for 2027, plus a $1,000 catch-up at 55), what counts toward the limit, how to fix an excess contribution, and a per-paycheck calculator that subtracts employer contributions.
+- [HSA Growth Calculator](https://hsamonster.com/hsa-growth-calculator.html): projects what an invested HSA could grow to and the income tax it saves compared with a taxable brokerage account.
+- [Reimburse Later Calculator](https://hsamonster.com/hsa-reimbursement-calculator.html): compares reimbursing a medical bill from your HSA today with paying out of pocket, leaving the money invested, and reimbursing yourself years later.
+
+## Help Center
+
+- [Help Center home](https://hsamonster.com/help/): guides for HSA Monster on iPhone, iPad, and Mac.
+- [How reimbursing later works](https://hsamonster.com/help/reimbursements/reimburse-later/): why many people wait years to reimburse themselves, the records it takes, and how the app tracks the reimbursable total.
+- [Contributions & balances](https://hsamonster.com/help/accounts/contributions-and-balances/): logging contributions, YTD totals, and reconciling an invested HSA with the provider's statement.
+- [Scanning receipts](https://hsamonster.com/help/expenses/scanning-receipts/): scan, photograph, or attach receipts and let the app fill in the details.
+- [Reports & export](https://hsamonster.com/help/data/reports-and-export/): reimbursement reports, receipt archives, and CSV exports.
+- [Household sharing](https://hsamonster.com/help/family/household-sharing/): tracking HSA expenses together with a spouse or partner.
+- [Privacy & your data](https://hsamonster.com/help/data/privacy/): where data is stored and how receipts are read on the device.
+
+## About
+
+- [HSA Monster on the App Store](https://apps.apple.com/us/app/hsa-monster-expense-tracker/id6757624949)
+- [For financial advisors](https://hsamonster.com/advisors.html): how advisors can recommend HSA Monster to clients using the reimburse-later strategy.
+- [Release notes](https://hsamonster.com/release-notes.html)
+- [Press kit](https://hsamonster.com/press-kit.html)
+- [Privacy Policy](https://hsamonster.com/Privacy_Policy.html)

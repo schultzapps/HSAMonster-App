@@ -14,6 +14,8 @@ There's no deadline to pay yourself back for an eligible expense, as long as it 
 
 This requires keeping records of every expense for years. HSA Monster keeps those records organized and ready.
 
+To see what waiting is worth in dollars, try the free [Reimburse Later Calculator](/hsa-reimbursement-calculator.html), which compares reimbursing yourself today with leaving the money invested.
+
 ## Your Reimbursable total
 
 **Reimbursable** on the [Summary screen](/help/getting-started/summary/) is the money you can still withdraw tax-free:

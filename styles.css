@@ -1137,6 +1137,12 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
     font-size: 0.9375rem;
 }
 
+.step-description a {
+    color: var(--accent-primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
 /* ============================================
    Numbers Section
    ============================================ */

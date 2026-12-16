@@ -9,15 +9,21 @@
 >
 
 <script is:inline>
-	document.addEventListener('click', function (e) {
-		var link = e.target.closest('a[href*="apps.apple.com/app/id6757624949"]');
-		if (!link || typeof gtag !== 'function') return;
-		gtag('event', 'download_app_click', {
-			button_location: link.getAttribute('data-download-location') || 'unknown',
-			destination: 'appstore',
-			app: 'hsamonster',
+	// Starlight renders this component twice on article pages (the header and
+	// the mobile menu footer), and inline scripts aren't deduplicated, so
+	// without this guard every click was counted twice.
+	if (!window.__hsamDownloadTracking) {
+		window.__hsamDownloadTracking = true;
+		document.addEventListener('click', function (e) {
+			var link = e.target.closest('a[href*="apps.apple.com/app/id6757624949"]');
+			if (!link || typeof gtag !== 'function') return;
+			gtag('event', 'download_app_click', {
+				button_location: link.getAttribute('data-download-location') || 'unknown',
+				destination: 'appstore',
+				app: 'hsamonster',
+			});
 		});
-	});
+	}
 </script>
 
 <style>

@@ -341,6 +341,9 @@
                 catchUpAmount: money(limits.catchUpAmount),
                 individualCatchUp: money(limits.individualLimit + limits.catchUpAmount),
                 familyCatchUp: money(limits.familyLimit + limits.catchUpAmount),
+                // Family coverage with both spouses 55+, each adding a catch-up
+                // to their own HSA.
+                familyBothCatchUp: money(limits.familyLimit + 2 * limits.catchUpAmount),
                 catchUpAge: String(CATCH_UP_AGE),
                 nextYear: String(limits.year + 1)
             };
@@ -352,71 +355,51 @@
             });
         }
 
-        /* Freshness signal for a page whose whole value is being current.
+        /* The page's dates (datePublished, dateModified) live in the static
+           JSON-LD in the head, next to the visible "Updated" line, so the two
+           are edited together when the page changes. */
 
-           dateModified is derived from the newest entry in YEARS rather than
-           hardcoded, so it can only ever say "this page knows about the latest
-           published limits" — adding a year moves it automatically, and
-           forgetting to update a date by hand can't leave a stale claim in the
-           markup. The date is when the IRS published those figures, which is
-           the last moment the page's substance actually changed.
-
-           Emitted from JS because the value lives in the limits table; the
-           static head schema carries everything that doesn't move. */
-        function emitDateSchema() {
-            // Sorted rather than indexed off the ends of YEARS, so the dates
-            // stay correct however the table happens to be ordered.
-            var dated = YEARS.filter(function (entry) { return entry.published; })
-                .sort(function (a, b) { return a.year - b.year; });
-            if (!dated.length) return;
-
-            var node = document.createElement('script');
-            node.type = 'application/ld+json';
-            node.textContent = JSON.stringify({
-                '@context': 'https://schema.org',
-                '@type': 'WebPage',
-                'url': 'https://hsamonster.com/hsa-contribution-limits.html',
-                'name': dated[dated.length - 1].year + ' HSA Contribution Limits',
-                'datePublished': dated[0].published,
-                'dateModified': dated[dated.length - 1].published
-            });
-            document.head.appendChild(node);
-        }
-
-        /* Builds one reference table per year in YEARS. Rendered rather than
-           hand-written so adding a year to the table at the top of this file
-           adds its section here too — and so the two can't drift apart.
-           The markup ships a static copy of the same tables as a no-JS
-           fallback, which this replaces. */
+        /* Builds the by-year table from YEARS.
+           Rendered rather than hand-written so adding a year to hsa-limits.js
+           adds its row here too, and the two can't drift apart. The markup
+           ships a static copy of the same table as a no-JS fallback, which
+           this replaces. */
         function renderLimitTables() {
             var host = $('limits-tables-body');
             if (!host) return;
 
-            var html = '';
             // Newest first, so the year people are searching for leads the
-            // section and the older years follow as reference.
-            LIMITS.ascending().reverse().forEach(function (limits) {
-                var rows = [
-                    { id: 'individual', label: 'Self-only', base: limits.individualLimit },
-                    { id: 'family', label: 'Family', base: limits.familyLimit }
-                ];
-                html += '<h3>' + limits.year + ' HSA contribution limits</h3>' +
-                    '<div class="table-scroll"><table class="tool-table">' +
-                    '<thead><tr>' +
-                    '<th scope="col">Coverage</th>' +
-                    '<th scope="col">Under ' + CATCH_UP_AGE + '</th>' +
-                    '<th scope="col">' + CATCH_UP_AGE + ' and older</th>' +
-                    '</tr></thead><tbody>';
-                rows.forEach(function (row) {
-                    html += '<tr>' +
-                        '<th scope="row">' + row.label + '</th>' +
-                        '<td>' + money(row.base) + '</td>' +
-                        '<td>' + money(row.base + limits.catchUpAmount) + '</td>' +
-                        '</tr>';
-                });
-                html += '</tbody></table></div>';
+            // table.
+            var all = YEARS
+                .slice()
+                .sort(function (a, b) { return b.year - a.year; });
+
+            var html = '<div class="table-scroll"><table class="tool-table tool-table--fit">' +
+                '<caption>Combined limit for you and your employer. The ' +
+                CATCH_UP_AGE + '+ columns add the catch-up contribution.</caption>' +
+                '<thead><tr>' +
+                '<th scope="col">Tax year</th>' +
+                '<th scope="col">Self-only</th>' +
+                '<th scope="col">Family</th>' +
+                '<th scope="col">Self-only, ' + CATCH_UP_AGE + '+</th>' +
+                '<th scope="col">Family, ' + CATCH_UP_AGE + '+</th>' +
+                '</tr></thead><tbody>';
+            all.forEach(function (limits) {
+                html += '<tr>' +
+                    '<th scope="row">' + limits.year + '</th>' +
+                    '<td>' + money(limits.individualLimit) + '</td>' +
+                    '<td>' + money(limits.familyLimit) + '</td>' +
+                    '<td>' + money(limits.individualLimit + limits.catchUpAmount) + '</td>' +
+                    '<td>' + money(limits.familyLimit + limits.catchUpAmount) + '</td>' +
+                    '</tr>';
             });
+            html += '</tbody></table></div>';
             host.innerHTML = html;
+
+            var range = $('limits-range');
+            if (range && all.length) {
+                range.textContent = all[all.length - 1].year + '–' + all[0].year;
+            }
         }
 
         /* The note only earns its space when it has something the ledger and
@@ -522,7 +505,6 @@
         // Built once — the tables list every year, so nothing in them changes
         // as the inputs move.
         renderLimitTables();
-        emitDateSchema();
 
         firstPaint = true;
         render();
