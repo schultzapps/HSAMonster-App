@@ -21,7 +21,7 @@ On iOS 18, Search is the magnifying glass at the top of **Expenses**.
 
 Settings is where you manage **HSA Accounts**, **Family Members**, **Reports & Export**, **Import Data**, and the **Trash**.
 
-- **Help:** the question mark at the top right of Settings opens this help center. On iOS 18 it's labeled **Help**.
+- **Help Center:** opens these guides in the app. In version 1.1.5, it's the question mark (or **Help** on iOS 18) at the top right of Settings instead.
 - **What's New:** a summary of important app updates and notes from the developer.
 
 ## Adding things quickly
@@ -33,7 +33,7 @@ Tap <span class="help-icon help-icon--plus" role="img" aria-label="Add"></span> 
 - **Attach File**
 - **Create Manual Expense**
 
-You can also add receipts from the share sheet, Siri, or Control Center. See [Share sheet, Siri & Control Center](/help/expenses/shortcuts/).
+You can also add receipts from the share sheet, Siri, or Control Center. See [Siri & Shortcuts](/help/expenses/shortcuts/).
 
 ## On a Mac
 
